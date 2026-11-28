@@ -15,7 +15,7 @@
 > It crawls the site, understands every page with AI, generates test cases,
 > executes them automatically, finds bugs, captures screenshots, and produces
 > a professional HTML/PDF report.
->
+
 > **No hardcoding. No page-specific code. Works on any website. Works with any AI provider.**
 
 ---
@@ -39,6 +39,7 @@
 ## ⚡ Two Test Modes
 
 BugHunter AI gives you full control over when AI is used.
+
 You don't need an API key to run basic tests.
 
 ### 🔵 Basic Mode — Zero AI tokens used
@@ -248,6 +249,7 @@ python main.py --url https://example.com \
 ## ⚙️ Provider Setup Examples (AI Mode only)
 
 ### Anthropic (Claude)
+
 ```bash
 AI_PROVIDER=anthropic
 AI_MODEL=claude-sonnet-4-6
@@ -255,6 +257,7 @@ ANTHROPIC_API_KEY=sk-ant-your-key-here
 ```
 
 ### OpenAI (GPT-4o)
+
 ```bash
 AI_PROVIDER=openai
 AI_MODEL=gpt-4o
@@ -262,6 +265,7 @@ OPENAI_API_KEY=sk-your-key-here
 ```
 
 ### Google Gemini
+
 ```bash
 AI_PROVIDER=gemini
 AI_MODEL=gemini-1.5-pro
@@ -269,6 +273,7 @@ GEMINI_API_KEY=AIza-your-key-here
 ```
 
 ### Groq (Free)
+
 ```bash
 AI_PROVIDER=groq
 AI_MODEL=openai/gpt-oss-120b
@@ -276,13 +281,14 @@ GROQ_API_KEY=gsk_your-key-here
 ```
 
 ### Ollama (Free, Local, No Key)
+
 ```bash
 AI_PROVIDER=ollama
 AI_MODEL=llama3
 OLLAMA_BASE_URL=http://localhost:11434
-```
 > Make sure Ollama is running: `ollama serve`
 > Pull a model first: `ollama pull llama3`
+```
 
 ---
 
@@ -437,8 +443,38 @@ pytest tests/ -v
 | 4 | ✅ Done | Universal AI provider support (Anthropic, OpenAI, Gemini, Groq, Ollama) |
 | 5 | ✅ Done | Security testing module (headers, CSRF, SSL, injection signals) |
 | 6 | ✅ Done | Basic vs AI mode — run without API tokens |
-| 7 | 🔜 Planned | API testing (Swagger/OpenAPI), visual regression, CI/CD |
+| 7 | 🔜 Planned | API testing (Swagger/OpenAPI), visual regression, CI/CD integration, enhanced auto cyber security testing, support for desktop (EXE, DMG) and mobile (APK, IPA) platforms |
 | 8 | 🔜 Planned | Self-healing locators, parallel execution, trend dashboards |
+
+---
+
+## 📅 Upcoming Features
+
+- **Enhanced Auto Cyber Security Testing**:
+  - Scheduled continuous scanning with customizable frequency.
+  - Integration with dynamic analysis tools (e.g., OWASP ZAP) for runtime vulnerability detection.
+  - AI-driven threat intelligence for proactive vulnerability identification.
+  - Real-time alerts for critical security findings.
+
+- **Desktop & Mobile Application Support**:
+  - **Android APK**: Use `apktool` + `jadx` for decompilation and analysis; integrate with Playwright for UI testing.
+  - **Windows EXE**: Use `pefile` for binary analysis and Playwright/WinAppDriver for UI automation.
+  - **macOS DMG**: Use `hdiutil` for image handling and UI automation via Playwright.
+  - **iOS IPA**: Use `ios-deploy` and `xcodebuild` for installation and testing.
+  - **Cross-platform UI testing**: Extend executor to support WinAppDriver, `pytest-qt`, and other frameworks.
+
+- **AI-driven Security Enhancements**:
+  - AI-powered code review for insecure patterns (e.g., SQL injection, XSS).
+  - Automated generation of security test cases based on OWASP Top 10.
+  - Continuous learning from security reports to improve detection accuracy.
+
+- **Improved Reporting**:
+  - Add summary dashboards with security risk scores.
+  - Export findings to STIX/TAXII for threat intelligence sharing.
+
+- **CI/CD Integration**:
+  - Official GitHub Actions workflow templates for automated testing on PRs.
+  - Dockerized test runners for consistent environments.
 
 ---
 
